@@ -1,7 +1,7 @@
 {
-  "name": "chokai",
+  "name": "@genelab/chokai",
   "version": "0.1.0",
-  "private": true,
+  "publishConfig": { "access": "public" },
   "description": "SVG icons that carry their own on/off state, driven by ARIA attributes and CSS variables",
   "keywords": ["icons", "svg", "css", "aria", "animated-icons"],
   "author": "hiroki abe",

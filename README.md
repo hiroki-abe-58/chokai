@@ -23,6 +23,12 @@ Material Symbols は Rounded だけで 4,304 グリフある(2026-12-24 に公�
 
 ## 使い方
 
+```sh
+npm install @genelab/chokai
+```
+
+CSS は `@genelab/chokai/chokai.css`、SVG は `@genelab/chokai/icons/bell.svg` のように参照する。npm を使わないときは、このリポジトリの `chokai.css` と `icons/` から必要なものをコピーする。
+
 `chokai.css` を読み込み、SVG をボタンの**直下**にインラインで置く。
 
 ```html
