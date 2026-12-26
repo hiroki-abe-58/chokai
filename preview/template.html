@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chokai アイコン集</title>
+<meta name="claude:search" content="Preview page for chokai, a set of <!--COUNT--> SVG icons that carry their own on and off states. Press an icon to morph it, and drag sliders for weight, tone, state and size. Large black icons on a flat lilac field, with a comparison against Material Symbols, size checks and usage code. An icon library specimen.">
+<link rel="icon" href="<!--FAVICON-->">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*CSS*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16112a);--ink:light-dark(#17122b,#efe9ff);--field:light-dark(#c9b8ff,#2c2255);--hot:light-dark(#c92f08,#ff8a66);--rule:light-dark(#17122b33,#efe9ff33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1160px)/2),4vw)}
+.field{background:var(--field)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 8px}h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 12px}
+p{margin:0 0 16px;max-width:42em}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1 svg{display:block;height:clamp(52px,8vw,84px);margin:0 0 12px -2px}
+#q{font:inherit;color:inherit;width:100%;max-width:420px;height:48px;padding:0 14px;margin:8px 0 14px;background:var(--bg);border:1.5px solid var(--ink);border-radius:10px}
+#cats{display:flex;flex-wrap:wrap;gap:6px}
+#cats button{flex:none;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:20px;font-size:14px}
+#cats [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#grid h2{margin:32px 0 4px}#grid h2 small{font-size:15px;font-weight:500}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;padding:5px;margin:0 -5px;align-content:start}
+#grid button{display:grid;justify-items:center;align-content:start;gap:2px;padding:18px 4px 12px;border-radius:14px;font-size:14px;line-height:1.35}
+#grid button:hover{background:light-dark(#ffffff66,#ffffff14)}
+#grid .ck{width:var(--px,56px);height:var(--px,56px);margin-bottom:10px}#grid code{font-size:13px}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
+.ctl label{display:grid;font-weight:500;font-size:15px}.ctl output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.two>div{border-top:2px solid var(--ink);padding-top:14px}.two h3{margin:0 0 8px;font-size:17px}
+.big{display:block;padding:18px;margin:0 0 10px -18px;border-radius:14px}.big svg{width:96px;height:96px;display:block}.big>.m{fill:currentColor}
+.big:not([aria-pressed=true]) .m1,.big[aria-pressed=true] .m0{display:none}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0 0}.nums b{display:block;font-size:clamp(26px,5vw,44px);line-height:1.2}.nums span{font-size:15px;display:block;line-height:1.5}
+.scroll,pre{overflow-x:auto}.sz{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:20px}.sz b{width:100%;font-weight:500;font-size:14px}
+pre{border:1px solid var(--rule);border-radius:10px;padding:16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0 0 8px}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid currentColor;border-radius:10px;font-weight:500}
+li{margin-bottom:8px}ul{padding-left:1.2em;margin:0;max-width:44em}
+@media(max-width:640px){#cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.set{grid-template-columns:repeat(3,minmax(0,1fr))}#grid .ck{width:min(var(--px,56px),64px);height:min(var(--px,56px),64px)}.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}.two{gap:16px}}
+@media(max-width:420px){.nums{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style></head><body>
+<header class="band field">
+<h1 aria-label="chokai"><!--LOGO--></h1>
+<p>1つのSVGが、太さと面とオン/オフの状態まで持つアイコン集。全<!--COUNT-->種、押すと切り替わります。</p>
+<form class="ctl" autocomplete="off">
+<label><span>太さ <output id="o-weight">2</output></span><input type="range" id="weight" min="1" max="3" step=".05" value="2"></label>
+<label><span>面の濃さ <output id="o-tone">0</output></span><input type="range" id="tone" min="0" max=".5" step=".01" value="0"></label>
+<label><span>状態 <output id="o-on">0</output></span><input type="range" id="on" min="0" max="1" step=".01" value="0"></label>
+<label><span>サイズ <output id="o-px">56</output></span><input type="range" id="px" min="16" max="96" step="1" value="56"></label>
+</form>
+<input type="search" id="q" autocomplete="off" placeholder="名前や用途で探す(例: 字幕、shopping_cart)" aria-label="アイコンを探す">
+<div id="cats" role="group" aria-label="分類で絞り込む"></div>
+<p id="none" role="status"></p>
+<div id="grid"></div>
+</header>
+<section class="band">
+<h2>Materialでは別の絵に差し替わり、chokaiでは同じ絵が変わる</h2>
+<p>どちらも同じ「通知をミュート」ボタンです。押し比べてみてください。</p>
+<div class="two">
+<div><h3>Material Symbols</h3><button class="big" aria-pressed="false" aria-label="通知をミュート(Material)"><!--MATERIAL--></button><p>SVGを2つ用意し、どちらを出すかを自分で切り替える。輪郭化済みなので、CSSで太さは変えられない。</p></div>
+<div><h3>chokai</h3><button class="big" aria-pressed="false" aria-label="通知をミュート(chokai)"><!--BELL--></button><p>SVGは1つ。<code>aria-pressed</code> を変えるだけで絵が追従するので、見た目と読み上げの状態がずれない。</p></div>
+</div>
+<div class="nums">
+<div><b>181個</b><span>Material Symbols Roundedのうち、名前が <code>_off</code> で終わる別グリフ(全4,304個中)</span></div>
+<div><b>5.4 MB</b><span>太さや塗りを連続で変えられる、全軸入り可変フォント(woff2)の配布サイズ。使う字だけに絞れば小さくなる</span></div>
+<div><b><!--CSS_SIZE--> KB</b><span>chokaiの共通CSS(未圧縮)。これに、使うアイコンのSVG(1個平均<!--SVG_SIZE--> KB、オンとオフの両方を含む)を足す。全<!--COUNT-->個を合わせると<!--TOTAL--> MB</span></div>
+</div>
+</section>
+<section class="band field">
+<h2>小さくしても読めるか</h2>
+<p>小さく使うことが多い「操作と入力」「矢印と方向」から40個ずつ並べました。</p>
+<div id="sizes" role="group" aria-label="サイズ別の見え方"></div>
+</section>
+<section class="band">
+<h2>使い方</h2>
+<p>CSSを1枚読み込み、SVGをボタンの直下にインラインで置きます。JavaScriptの仕事は属性の切り替えだけです。</p>
+<pre id="code"></pre>
+<button class="copy" id="copy"><!--COPY--><span id="copy-label">コードをコピー</span></button>
+</section>
+<section class="band field">
+<h2>まだMaterialに負けているところ</h2>
+<ul>
+<li>題材の幅。<!--COUNT-->個のうち多くは「器と小さな絵」「物と状態の印」の組み合わせで、別々の題材がこの数だけあるわけではありません。</li>
+<li>小サイズ専用の補正。Materialは表示サイズに応じて線を調整する軸を持ちますが、chokaiは太さを手で合わせます。</li>
+<li><code>&lt;img&gt;</code> で読むとオフの絵で固定されます。状態の切り替えにはインラインSVGが必要です。</li>
+<li>変形には <code>@property</code> に対応したブラウザが要ります(主要エンジンが揃ったのは2024年7月)。</li>
+</ul>
+</section>
+<script>{
+const ICONS=/*ICONS*/;
+const $=i=>document.getElementById(i),grid=$('grid');
+// shopping_cart、shopping-cart、shopping cart を同じ言葉として探す
+const words=s=>s.trim().toLowerCase().replace(/[-_\s]+/g,' ');
+ICONS.forEach(i=>{i.q=words([i.name,i.label,i.off,i.on,i.category,i.alias].join(' '))});
+const CATEGORIES=[...new Set(ICONS.map(i=>i.category))];
+// 画面の外の絵は消してあるので、状態は要素ではなくここに持つ。level はスライダーの値、clicked はその後に押したもの
+let level=0;const clicked=new Map();
+const button=i=>{const own=clicked.has(i.name),on=own?clicked.get(i.name):level>=.5;return `<button ${i.attr}="${on}" title="${i.off} → ${i.on}" data-name="${i.name}">${own||level%1===0?i.svg:i.svg.replace('<svg',`<svg style="--ck-on:${level};transition:none"`)}<span>${i.label}</span><code aria-hidden="true">${i.name}</code></button>`};
+$('cats').innerHTML=CATEGORIES.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('');
+// 分類ボタンは検索欄に分類名を入れるだけ。押された状態も検索欄の中身から決める
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('q').value=b.getAttribute('aria-pressed')==='true'?'':b.textContent;$('q').dispatchEvent(new Event('input'))});
+$('q').addEventListener('input',e=>$('cats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===e.target.value.trim())));
+// 全部を一度に描くと重いので、画面に近い分類だけを描き、離れたら高さを残して消す
+const contents=new Map();
+const near=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting})=>{
+  if(isIntersecting&&!t.firstChild){t.innerHTML=contents.get(t).map(button).join('');t.style.minHeight=''}
+  else if(!isIntersecting&&t.firstChild&&!t.contains(document.activeElement)){t.style.minHeight=t.offsetHeight+'px';t.textContent=''}
+}),{rootMargin:'800px'});
+const render=()=>{
+  // 分類名そのものならその分類だけを出す。言葉で探すと「動物」にほかの分類のペットが混ざる
+  const text=$('q').value.trim(),q=words(text),only=CATEGORIES.includes(text);
+  const found=ICONS.filter(i=>only?i.category===text:i.q.includes(q)),columns=Math.max(3,Math.floor((grid.clientWidth+18)/136));
+  near.disconnect();contents.clear();grid.textContent='';
+  CATEGORIES.forEach(c=>{
+    const set=found.filter(i=>i.category===c);if(!set.length)return;
+    const section=document.createElement('section');
+    section.innerHTML=`<h2>${c} <small>${set.length}</small></h2><div class="set" style="min-height:${Math.ceil(set.length/columns)*150}px"></div>`;
+    contents.set(section.lastChild,set);grid.append(section);
+  });
+  contents.forEach((_,box)=>near.observe(box));
+  $('none').textContent=found.length?'':'見つかりませんでした。別の言葉で試してください。';
+};
+$('q').addEventListener('input',render);render();
+const toggle=b=>{const a=b.hasAttribute('aria-expanded')?'aria-expanded':'aria-pressed';b.setAttribute(a,b.getAttribute(a)!=='true')};
+// スライダーの途中値を外してから属性に委ねる
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.querySelector('.ck');s.style.transition='';s.getBoundingClientRect();s.style.removeProperty('--ck-on');toggle(b);clicked.set(b.dataset.name,b.matches('[aria-pressed=true],[aria-expanded=true]'))});
+document.querySelectorAll('.big').forEach(b=>b.addEventListener('click',()=>toggle(b)));
+const show=(id,v)=>{$('o-'+id).textContent=v};
+$('weight').addEventListener('input',e=>{grid.style.setProperty('--ck-weight',e.target.value);show('weight',e.target.value)});
+$('tone').addEventListener('input',e=>{grid.style.setProperty('--ck-tone',e.target.value);show('tone',e.target.value)});
+$('px').addEventListener('input',e=>{grid.style.setProperty('--px',e.target.value+'px');show('px',e.target.value)});
+$('on').addEventListener('input',e=>{const v=level=+e.target.value;show('on',v);clicked.clear();grid.querySelectorAll('.ck').forEach(s=>{s.style.transition='none';s.style.setProperty('--ck-on',v);const b=s.parentElement;b.setAttribute(b.hasAttribute('aria-expanded')?'aria-expanded':'aria-pressed',v>=.5)})});
+const SMALL=['操作と入力','矢印と方向'].flatMap(c=>ICONS.filter(i=>i.category===c).slice(0,40));
+$('sizes').innerHTML=[16,20,24].map(p=>['',' data-on'].map(o=>`<div class="sz"><b>${p}px ${o?'オン':'オフ'}</b>${SMALL.map(i=>i.svg.replace('<svg',`<svg aria-hidden="true"${o} style="width:${p}px;height:${p}px;flex:none"`)).join('')}</div>`).join('')).join('');
+const code=`<link rel="stylesheet" href="chokai.css">
+
+<button aria-pressed="false" aria-label="通知をミュート"
+  onclick="this.ariaPressed = this.ariaPressed !== 'true'">
+  <!-- icons/bell.svg の中身 -->
+</button>
+
+<style>
+  :root { --ck-weight: 1.75; --ck-tone: .15; }
+</style>`;
+$('code').textContent=code;
+$('copy').addEventListener('click',async()=>{const s=$('copy').querySelector('.ck');try{await navigator.clipboard.writeText(code);s.dataset.on='';$('copy-label').textContent='コピーしました';setTimeout(()=>{delete s.dataset.on;$('copy-label').textContent='コードをコピー'},1800)}catch{$('copy-label').textContent='コピーできませんでした'}});
+}</script></body></html>

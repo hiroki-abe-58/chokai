@@ -1,0 +1,3 @@
+.DS_Store
+# npm run build で作る。31MB あるので履歴に入れない
+preview/index.html

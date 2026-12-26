@@ -1,0 +1,85 @@
+// 参照名の穴埋めと、暦・宇宙・暮らしの追加分。書式は controls.mjs と同じ
+import { disc, dot, draw, filled, filledCircle, filledRect, heart, inverted, knockout, line, move, rect, ring } from "../parts.mjs";
+import { BELL, CORNER_LENS } from "../shapes.mjs";
+
+const item = (label, off, on, body) => [label, off, on, body];
+// 日付の枠。中身は y 11〜20 に描く
+const DAY = line("M8 2v4M16 2v4M3 9h18M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z");
+
+export const days = {
+  "due-date": item("返却日", "余裕あり", "当日", DAY + filled("M12 11l4 7H8Z", "12 16")),
+  "rest-day": item("休みの日", "出勤", "休み", DAY + draw("M8 12h5l-5 6h5") + line("M16.5 18h.01")),
+  "today-jump": item("今日へ移動", "別の日", "今日", DAY + filledRect(9, 12, 6, 6, 1)),
+  "pocket-watch": item("懐中時計", "閉じる", "開く",
+    filledCircle(12, 14, 7.5) + line("M12 6V4M10 2h4M14 3c4-1 6 1 7 3")),
+  "world-clock": item("世界の時刻", "現地", "世界",
+    ring(8, 8, 6) + line("M8 5v3l2 1") + inverted(disc(17, 17, 5), "M17 14.5V17l1.5 1", "17 17")),
+  "wake-up": item("起床時刻", "就寝中", "起きた",
+    line("M2 20h20M5 20a7 7 0 0 1 14 0") + draw("M12 9V6") + draw("M5 12 3 10") + draw("M19 12l2-2") + line("M8 3h2M14 3h2")),
+  "lunch-time": item("昼食の時間", "まだ", "昼食中",
+    filledCircle(14, 13, 7.5) + line("M3 3v6a1.5 1.5 0 0 0 3 0V3M4.5 11v10")),
+  "average-time": item("平均時間", "未計測", "計測済み",
+    ring(12, 14, 7.5) + line("M9 2h6M12 2v4") + draw("M8 14c1.5-2 3-2 4 0s2.5 2 4 0")),
+};
+
+export const cosmos = {
+  saturn: item("土星", "見えない", "見える",
+    filledCircle(12, 12, 5.5) + line("M6 15c-4 3-5 5-3 6 3 1 9-3 13-7s7-9 5-11c-1-1-3 0-6 2")),
+  comet: item("彗星", "遠い", "接近中",
+    filledCircle(17, 17, 4.5) + line("M13 13 3 3M16 11l-5-6M11 16l-6-5")),
+  "rocket-orbit": item("軌道に乗る", "打ち上げ前", "周回中",
+    filledCircle(12, 12, 4) + line("M12 2.5a9.5 9.5 0 0 1 0 19") + draw("M12 21.5a9.5 9.5 0 0 1 0-19") + dot(12, 2.5, 2)),
+  "space-helmet": item("宇宙服", "脱ぐ", "着用中",
+    filled("M8 8h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8Z", "12 12") + line("M12 2a9.5 9.5 0 0 1 7 16H5a9.5 9.5 0 0 1 7-16ZM5 22h14")),
+  "high-tide": item("満ち潮", "干潮", "満潮",
+    line("M2 21h20") + move({ y: -6 }, line("M2 17c2-2 4-2 6 0s4 2 6 0 4-2 8 0")) + draw("M12 7V2") + draw("M9 4l3-3 3 3") + draw("M3 17h3") + draw("M10 17h4") + draw("M18 17h3")),
+  "water-temperature": item("水温", "冷たい", "温かい",
+    line("M10 13V4a2 2 0 0 1 4 0v9M2 21c2-2 4-2 6 0s4 2 6 0 4-2 8 0") + filledCircle(12, 15, 2.5) + draw("M18 5h3") + draw("M18 9h3")),
+  "air-quality": item("空気の質", "悪い", "良い",
+    line("M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h15a3 3 0 1 1-3 3M3 16h7") + draw("M4 20l2 2 4-4")),
+};
+
+export const everyday = {
+  birdhouse: item("巣箱", "空", "入居中",
+    knockout("M5 10l7-7 7 7v9H5Z", disc(12, 12, 2.3), "12 13") + line("M12 19v4M2 11 12 2l10 9")),
+  "directional-pad": item("十字キー", "待機中", "入力中",
+    inverted("M9 2h6v7h7v6h-7v7H9v-7H2V9h7Z", "M12 5v.01M12 19v.01M5 12h.01M19 12h.01", "12 12")),
+  "block-coding": item("ブロックで組む", "ばらばら", "つながった",
+    filled("M4 3h16v6h-9l-1 1.5H8L7 9H4Z", "12 6") + move({ y: -2 }, line("M4 14h3l1 1.5h2L11 14h9v7H4Z"))),
+  "nas-drive": item("家庭用サーバー", "停止中", "稼働中",
+    rect(3, 3, 18, 16, 2) + filledRect(6, 6, 4, 10, 0.5) + filledRect(12, 6, 4, 10, 0.5) + line("M6 19v2M18 19v2M18.5 7h.01")),
+  "dimension-line": item("寸法線", "なし", "表示中",
+    rect(3, 3, 18, 10, 1) + line("M3 17v4M21 17v4") + draw("M4 19h16") + draw("M7 17l-3 2 3 2") + draw("M17 17l3 2-3 2")),
+  "water-pump": item("手押しポンプ", "停止", "給水中",
+    filled("M8 8h6v13H8Z", "11 15") + line("M6 21h10M11 8V5M14 11h4v3") + move({ r: 25, o: "11 5" }, line("M11 5 3 8")) + draw("M18 17v.01") + draw("M18 20v.01")),
+  newsstand: item("売店", "準備中", "営業中",
+    line("M2 9l2-6h16l2 6ZM4 9v12h16V9") + filledRect(7, 13, 4, 5, 0.5) + filledRect(13, 13, 4, 5, 0.5)),
+  reminder: item("時刻のお知らせ", "未設定", "設定済み",
+    inverted(BELL, "M12 7v3l2 1.5", "12 11") + line("M10 20a2.2 2.2 0 0 0 4 0")),
+  community: item("地域の集まり", "未参加", "参加中",
+    filledCircle(12, 12, 3) + ring(4, 8, 2) + ring(20, 8, 2) + ring(12, 3.5, 2) + line("M6 21a6 4 0 0 1 12 0M1 17a4 3 0 0 1 5-3M23 17a4 3 0 0 0-5-3")),
+  diagnosis: item("診断", "診断前", "診断済み",
+    line("M10 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M7 9h2l1.5-3 2 6L14 9h3") + CORNER_LENS),
+  "digital-wellbeing": item("画面から離れる", "使いすぎ", "休憩",
+    rect(6, 2, 12, 20, 2.5) + filled(heart(12, 12, 4), "12 12") + draw("M2 9v6") + draw("M22 9v6")),
+  "cheer-squad": item("声援", "静か", "応援中",
+    filledCircle(12, 8, 3) + line("M12 12v5M9 22l3-5 3 5M12 13 6 7M12 13l6-6") + draw("M3 7 2 5") + draw("M5 4 4 2") + draw("M21 7l1-2") + draw("M19 4l1-2")),
+  "running-pace": item("走る速さ", "ゆっくり", "速い",
+    filledCircle(15, 4, 2) + line("M14 8l-4 6 4 3-1 5M10 14l-3 4H3M8 9l6-1 3 3h3") + draw("M2 9h3") + draw("M1 13h4")),
+  "nordic-walking": item("ノルディックウォーク", "休憩中", "歩行中",
+    filledCircle(12, 4, 2) + line("M12 8v6l3 7M12 14l-3 7M12 9l5 3v9M12 9l-5 3-3 9") + draw("M20 7h2") + draw("M20 11h2")),
+  "castle-fort": item("とりで", "無防備", "守備中",
+    inverted("M2 5h4v3h3V5h6v3h3V5h4v16H2Z", "M12 21v-4M7 13h.01M17 13h.01", "12 14")),
+  dome: item("ドーム", "閉場", "公開中",
+    filled("M4 14a8 8 0 0 1 16 0Z", "12 11") + line("M12 6V2M4 14v7M9 14v7M15 14v7M20 14v7M2 21h20")),
+  shrub: item("低木", "冬", "茂った",
+    filled("M5 17a4 4 0 0 1 0-8 5 5 0 0 1 9-3 5 5 0 0 1 5 5 3 3 0 0 1 0 6Z", "12 12") + line("M12 17v5M2 22h20")),
+  "pest-control": item("害虫駆除", "発生中", "駆除済み",
+    ring(12, 12, 9.5) + filled("M9 11h6v3a3 3 0 0 1-6 0Z", "12 13") + line("M12 8a2 2 0 0 1 2 2h-4a2 2 0 0 1 2-2M7 10l2 1M17 10l-2 1M7 16l2-1M17 16l-2-1") + draw("M5 5l14 14")),
+  "photo-sphere": item("全天球写真", "平面", "全天球",
+    ring(12, 12, 9.5) + filled("M3 11c5 2 13 2 18 0v4c-5 3-13 3-18 0Z", "12 14") + line("M3 9c5 2 13 2 18 0")),
+  "monochrome-photo": item("白黒写真", "カラー", "白黒",
+    rect(2, 4, 20, 16, 2) + filled("M12 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8Z", "17 12") + line("M12 8a4 4 0 0 0 0 8")),
+  "app-block": item("アプリの制限", "許可", "制限中",
+    filledRect(3, 3, 7, 7, 1) + rect(14, 3, 7, 7, 1) + rect(3, 14, 7, 7, 1) + ring(17.5, 17.5, 4) + draw("M15 15l5 5")),
+};

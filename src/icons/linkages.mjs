@@ -1,0 +1,146 @@
+// 枝分かれと公開、画像の扱い、会社どうしのつながり、場所、保存装置とレジの用語。書式は controls.mjs と同じ
+import { filledRect, line, move } from "../parts.mjs";
+import { about, ALERT, CHECK, CLOCK, CROSS, FIRST, LOWER, PERSON, pictured, PLUS, REDO, seal, SHEET, SWAP, UP, YEN_SEAL } from "../seals.mjs";
+
+const matter = (label, off, on, body) => [label, off, on, body];
+const paper = (name, k = 0.95) => SHEET + line("M8 8h4M8 12h3") + seal(name, k);
+const pair = (name, sealed) => about(name, sealed, 1.4, 0.95);
+
+export const branchTerms = {
+  "commit-log": matter("コミットの履歴", "最新だけ", "すべて表示", pictured("branch", CLOCK)),
+  "branch-protect": matter("ブランチの保護", "誰でも変更", "保護中", pair("branch", "lock")),
+  "release-tag": matter("公開版の目印", "印なし", "印を付けた", pair("branch", "pricetag")),
+  "repo-fork": matter("リポジトリを複製する", "元だけ", "複製した", pair("branch", "layers")),
+  "branch-owner": matter("コードの責任者", "未設定", "設定済み", pair("branch", "user")),
+  "build-passed": matter("ビルドの成功", "確認中", "成功", pictured("branch", CHECK)),
+  "build-failed": matter("ビルドの失敗", "確認中", "失敗", pictured("branch", CROSS)),
+  "branch-sync": matter("本線との同期", "遅れている", "そろった", pictured("branch", SWAP)),
+  "commit-revert": matter("コミットの打ち消し", "そのまま", "打ち消した", pictured("branch", REDO)),
+  "ci-pipeline": matter("自動ビルド", "手動", "自動", pair("branch", "gear")),
+  "deploy-key": matter("配備用の鍵", "未登録", "登録済み", pair("branch", "key")),
+  "hotfix-branch": matter("緊急の修正版", "通常の開発", "修正中", pair("branch", "bug")),
+  "feature-branch": matter("新機能のブランチ", "構想中", "開発中", pair("branch", "bulb")),
+  "code-reviewer": matter("変更の確認役", "指名前", "確認中", pair("branch", "eye")),
+  submodule: matter("入れ子のリポジトリ", "切り離し", "取り込み済み", pair("folder", "branch")),
+  monorepo: matter("一つにまとめたリポジトリ", "別々", "まとめた", pair("box", "branch")),
+};
+
+export const pictureTasks = {
+  "image-gallery": matter("画像の一覧", "一枚表示", "一覧表示", pair("picture", "grid")),
+  "image-carousel": matter("画像を横に送る", "一枚目", "次の画像", line("M2 8v7M22 8v7") + filledRect(6, 4, 12, 14, 2) + line("M9 22h.01M15 22h.01") + move({ x: 6 }, line("M9 22h.01"))),
+  "image-resize": matter("画像の大きさを変える", "元の大きさ", "変更した", pair("picture", "ruler")),
+  "image-rotate": matter("画像を回す", "元の向き", "回した", pictured("picture", REDO)),
+  "image-replace": matter("画像の差し替え", "元の画像", "差し替えた", pictured("picture", SWAP)),
+  "image-upload": matter("画像を送信する", "送信前", "送信した", pictured("picture", UP)),
+  "image-download": matter("画像を保存する", "保存前", "保存した", pictured("picture", LOWER)),
+  "image-format": matter("画像の形式", "元の形式", "変換した", pair("picture", "gear")),
+  "image-folder": matter("画像の置き場所", "未整理", "整理済み", pair("picture", "folder")),
+  "image-share": matter("写真の共有", "自分だけ", "共有中", pair("picture", "network")),
+  "image-place": matter("位置情報付きの写真", "場所なし", "場所あり", pair("picture", "mappin")),
+  "image-cleanup": matter("写真の整理", "散らかっている", "片付いた", pair("picture", "broom")),
+  "image-credit": matter("撮影者の名前", "書いていない", "書いてある", pair("picture", "user")),
+  "image-missing": matter("読み込めない画像", "表示できる", "表示できない", pictured("picture", CROSS)),
+  "image-loading": matter("画像の読み込み", "待機中", "読み込み中", pictured("picture", CLOCK)),
+  "image-approved": matter("採用した画像", "選考中", "採用", pictured("picture", CHECK)),
+  "image-print": matter("画像の印刷", "画面だけ", "印刷した", pair("picture", "printer")),
+  "paid-image": matter("有料の素材", "無料", "有料", pictured("picture", YEN_SEAL)),
+  "image-rights": matter("画像の権利に注意", "確認済み", "要確認", pictured("picture", ALERT)),
+  "image-upscale": matter("画像の高解像度化", "元の画質", "高画質", pair("picture", "search")),
+  "image-variations": matter("差分の画像", "一種類", "差分あり", pair("layers", "picture")),
+  "hand-fix": matter("手の描き直し", "崩れている", "直した", pair("hand", "wand")),
+  "face-fix": matter("顔の描き直し", "崩れている", "直した", pair("smile", "wand")),
+  "pose-reference": matter("姿勢の見本画像", "見本なし", "見本あり", pair("runner", "picture")),
+  "image-count": matter("生成する枚数", "一枚", "複数枚", pair("picture", "hash")),
+  "background-generate": matter("背景を生成する", "背景なし", "生成した", pair("mountain", "wand")),
+  "subtitle-generate": matter("字幕を自動で付ける", "字幕なし", "字幕あり", pair("videocam", "quote")),
+  "make-bullets": matter("箇条書きに直す", "文章", "箇条書き", paper("checklist")),
+  "model-switch": matter("使うモデルを選ぶ", "標準", "変更した", pair("robot", "sliders")),
+  "image-to-text": matter("画像から文章を作る", "画像だけ", "文章にした", pair("picture", "quote")),
+  "ask-about-image": matter("画像について質問する", "画像だけ", "質問中", pair("picture", "chat")),
+};
+
+export const companyTies = {
+  "head-office": matter("本社", "拠点の一つ", "本社", pair("office", "crown")),
+  "branch-office": matter("支店", "開設前", "営業中", pair("office", "mappin")),
+  "supply-chain": matter("供給網", "滞っている", "つながっている", pair("truck", "network")),
+  subsidiary: matter("子会社", "独立", "傘下", pair("office", "branch")),
+  "company-acquisition": matter("会社の買収", "交渉中", "成立", pair("office", "pricetag")),
+  "company-merger": matter("会社の合併", "別会社", "合併した", pictured("office", PLUS)),
+  "partner-company": matter("協力会社", "候補", "提携中", pair("office", "puzzle")),
+  "personal-network": matter("人脈", "つながりなし", "つながりあり", PERSON + seal("network", 0.95)),
+  "relationship-map": matter("人物の相関図", "知らない同士", "関係あり", pair("couple", "network")),
+  "affiliate-link": matter("紹介料のつくリンク", "ふつうのリンク", "紹介料あり", pictured("link", YEN_SEAL)),
+  "distributed-processing": matter("分散処理", "一台で処理", "分担して処理", pair("server", "network")),
+  "network-diagram": matter("ネットワークの構成図", "作成中", "完成", paper("network")),
+  staffing: matter("人員の配置", "未定", "決定", PERSON + seal("mappin", 0.95)),
+  "recommendation-letter": matter("推薦状", "依頼中", "受け取った", paper("thumbsup")),
+  "design-right": matter("意匠権", "出願前", "登録済み", pair("ruler", "shield")),
+  "law-revision": matter("法律の改正", "現行のまま", "改正された", pair("scales", "pen")),
+  "nursing-care-leave": matter("介護のための休暇", "出勤", "休暇中", pair("wheelchair", "calendar")),
+  "two-person-tenancy": matter("二人で住める部屋", "一人のみ", "二人可", pair("house", "couple")),
+};
+
+export const fundStates = {
+  "savings-growth": matter("貯蓄", "貯める前", "貯まった", pair("piggy", "trend")),
+  "in-the-red": matter("赤字", "収支とんとん", "赤字", pictured("coins", LOWER)),
+  "in-the-black": matter("黒字", "収支とんとん", "黒字", pictured("coins", UP)),
+  "asset-management": matter("資産の運用", "預けたまま", "運用中", pair("moneybag", "trend")),
+  "lump-sum-payment": matter("一括払い", "分割", "一括", pictured("moneybag", FIRST)),
+  "principal-amount": matter("元本", "変動あり", "保証あり", pair("coins", "lock")),
+  "coin-change": matter("小銭への両替", "両替前", "両替した", pictured("coins", SWAP)),
+  "budget-approved": matter("予算の承認", "申請中", "承認済み", pictured("moneybag", CHECK)),
+  "budget-over": matter("予算の超過", "範囲内", "超過", pictured("moneybag", ALERT)),
+  "register-closing": matter("レジ締め", "営業中", "締めた", pair("register", "calculator")),
+  "register-float": matter("釣り銭の準備", "準備前", "準備済み", pictured("register", YEN_SEAL)),
+  "register-receipt": matter("レジのレシート", "発行しない", "発行する", pair("register", "receipt")),
+  "register-error": matter("レジの不具合", "正常", "停止中", pictured("register", ALERT)),
+  "register-staff": matter("レジの担当者", "交代前", "担当中", pair("register", "user")),
+};
+
+export const spotTerms = {
+  "departure-point": matter("出発地", "未設定", "設定済み", pair("mappin", "flag")),
+  "arrival-point": matter("到着地", "移動中", "到着", pictured("mappin", CHECK)),
+  "waypoint-add": matter("経由地を追加する", "直行", "経由あり", pictured("mappin", PLUS)),
+  "house-number": matter("番地", "未入力", "入力済み", pair("mappin", "hash")),
+  "place-review": matter("場所の口コミ", "評価なし", "評価あり", pair("mappin", "star")),
+  "place-hours": matter("場所の営業時間", "時間外", "営業中", pictured("mappin", CLOCK)),
+  "place-closed": matter("閉業した場所", "営業中", "閉業", pictured("mappin", CROSS)),
+  "place-photo": matter("場所の写真", "写真なし", "写真あり", pair("mappin", "picture")),
+  "delivery-address": matter("お届け先", "未登録", "登録済み", pair("mappin", "box")),
+  "place-charge": matter("場所の利用料", "無料", "有料", pictured("mappin", YEN_SEAL)),
+  "place-change": matter("場所の変更", "元の場所", "変更した", pictured("mappin", SWAP)),
+};
+
+export const storageStates = {
+  "disk-cleanup": matter("記憶装置の掃除", "ごみあり", "掃除した", pair("harddisk", "broom")),
+  "disk-backup": matter("記憶装置の控え", "控えなし", "控えあり", pair("harddisk", "cloud")),
+  "disk-full": matter("空き容量の不足", "余裕あり", "いっぱい", pictured("harddisk", ALERT)),
+  "disk-encrypt": matter("記憶装置の暗号化", "平文", "暗号化済み", pair("harddisk", "lock")),
+  "disk-restore": matter("記憶装置の復元", "壊れている", "復元した", pictured("harddisk", REDO)),
+  "disk-health": matter("記憶装置の寿命", "正常", "劣化", pair("harddisk", "heartbeat")),
+  "disk-add": matter("記憶装置の増設", "一台", "増設した", pictured("harddisk", PLUS)),
+  "camera-permission": matter("カメラの使用許可", "許可なし", "許可済み", pair("webcam", "lock")),
+  "webcam-check": matter("カメラ映りの確認", "確認前", "問題なし", pictured("webcam", CHECK)),
+  "webcam-with-mic": matter("カメラとマイクの確認", "確認前", "準備完了", pair("webcam", "mic")),
+  "kanban-add": matter("カードを追加する", "そのまま", "追加した", pictured("kanban", PLUS)),
+  "kanban-done": matter("終わったカード", "作業中", "完了", pictured("kanban", CHECK)),
+  "work-in-progress-limit": matter("同時に進める数の上限", "上限内", "上限超え", pictured("kanban", ALERT)),
+  "sprint-board": matter("短期開発の進み具合", "計画中", "進行中", pair("kanban", "runner")),
+  "product-backlog": matter("これからやることの一覧", "未整理", "順番を決めた", pair("inbox", "checklist")),
+  "checklist-add": matter("確認項目を追加する", "そのまま", "追加した", pictured("checklist", PLUS)),
+  "checklist-owner": matter("確認項目の担当者", "未定", "決定", pair("checklist", "user")),
+  "checklist-due": matter("確認項目の期限", "期限なし", "期限あり", pictured("checklist", CLOCK)),
+};
+
+export const eateryTerms = {
+  "indian-curry": matter("インド料理", "注文前", "食べている", pair("bowl", "chili")),
+  "chinese-stir-fry": matter("中華料理", "準備中", "強火で調理中", pair("pan", "flame")),
+  "food-delivery": matter("料理の宅配", "調理中", "配達中", pair("bento", "scooter")),
+  "sweetness-level": matter("甘さの調整", "控えめ", "甘め", pair("honey", "sliders")),
+  "grilled-fish": matter("焼き魚", "生", "焼けた", pair("fish", "flame")),
+  "recipe-video": matter("料理の動画", "停止中", "再生中", pair("pan", "film")),
+  "pan-timer": matter("焼き時間", "計測前", "計測中", pictured("pan", CLOCK)),
+  "bbq-party": matter("バーベキューの集まり", "準備中", "開催中", pair("grill", "beer")),
+  "sauce-refill": matter("調味料の詰め替え", "空", "詰め替えた", pictured("sauce", REDO)),
+  "skewer-heat": matter("串の焼き加減", "生", "焼けた", pair("skewer", "flame")),
+};

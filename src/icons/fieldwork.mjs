@@ -1,0 +1,98 @@
+// 工場、エネルギー、農業と漁業、災害の追加分。書式は controls.mjs と同じ
+import {
+  box, disc, dot, draw, filled, filledCircle, filledRect, inverted, knockout, line, move, rect, ring, turn,
+} from "../parts.mjs";
+import { BOLT, CORNER_LENS, DROP } from "../shapes.mjs";
+
+const item = (label, off, on, body) => [label, off, on, body];
+
+export const machinery = {
+  "spring-coil": item("ばね", "伸びている", "縮んでいる",
+    line("M5 21h14") + move({ sy: 0.7, o: "12 21" }, line("M6 18l12-3L6 12l12-3L6 6M5 3h14"))),
+  bearing: item("ベアリング", "停止", "回転中",
+    ring(12, 12, 9.5) + ring(12, 12, 3) + move({ r: 45, o: "12 12" }, [0, 90, 180, 270].map((deg) => turn(deg, "12 12", dot(12, 5.8, 1.6))).join(""))),
+  "belt-drive": item("ベルト駆動", "停止", "運転中",
+    rect(1, 7, 22, 10, 5) + filledCircle(6, 12, 1.5) + filledCircle(18, 12, 1.5) + draw("M8 3h8l-2-2") + draw("M16 21H8l2 2")),
+  "laser-cutter": item("レーザー加工", "停止", "照射中",
+    filled("M8 2h8v6l-4 4-4-4Z", "12 6") + line("M2 20h8M14 20h8") + draw("M12 13v8") + draw("M8 16l-2-2") + draw("M16 16l2-2")),
+  "robot-line": item("組み立てロボット", "停止", "稼働中",
+    line("M3 21h8M7 21v-5") + filledCircle(7, 14, 2) + line("M8 12l4-7 6 3") + move({ r: 20, o: "18 8" }, line("M18 8v5M15 16v-3h6v3"))),
+  "inspection-lens": item("外観検査", "検査前", "検査中",
+    line("M10 20 3 16V8l8-5 8 5v2M3 8l8 5 8-5M11 13v3") + CORNER_LENS),
+  "machine-stop": item("非常停止ボタン", "運転中", "停止",
+    filled("M5 10a7 5 0 0 1 14 0v3H5Z", "12 10") + line("M8 13v4h8v-4M2 21h20M4 17h16v4H4Z")),
+  "andon-lamp": item("表示灯", "正常", "呼び出し中",
+    filled("M8 8a4 4 0 0 1 8 0Z", "12 6") + line("M8 8h8v5H8ZM8 13h8v5H8ZM12 18v4M8 22h8") + draw("M4 5 2 4") + draw("M20 5l2-1")),
+  "spare-parts": item("予備の部品", "在庫なし", "在庫あり",
+    line("M3 12v9h18v-9M3 12l3-3M21 12l-3-3M9 17h6") + knockout("M9 3h6l3 5-3 5H9L6 8Z", disc(12, 8, 1.8), "12 8")),
+  "control-panel": item("操作盤", "停止", "運転中",
+    rect(2, 3, 20, 18, 2) + line("M6 7h12") + filledCircle(7, 13, 2) + move({ y: -3 }, line("M12 17h3")) + line("M13.5 10v8M18 10v8") + move({ y: 3 }, line("M16.5 12h3"))),
+  "drum-barrel": item("ドラム缶", "空", "満タン",
+    inverted("M5 3h14v18H5Z", "M5 9h14M5 15h14", "12 12") + line("M3 3h18M3 21h18")),
+  "oil-can": item("油差し", "空", "注油中",
+    filled("M7 11h9l1 10H6Z", "12 16") + line("M9 11 11 7h2l1 4M16 13l6-8") + line("M6 13H3v5h3") + draw("M22 9v.01") + draw("M22 13v.01")),
+};
+
+export const greenEnergy = {
+  hydrogen: item("水素", "未使用", "使用中",
+    inverted("M5 5a7 3 0 0 1 14 0v14H5Z", "M9 9v7M15 9v7M9 12h6", "12 13") + line("M9 22v-2M15 22v-2")),
+  "nuclear-plant": item("原子力発電", "停止中", "運転中",
+    filled("M3 21c3-5 3-9 1-14h9c-2 5-2 9 1 14Z", "9 15") + line("M14 21h8v-7h-6") + draw("M6 3c1-1 2 1 3 0s2-1 3 0")),
+  "smart-meter": item("スマートメーター", "未接続", "接続済み",
+    inverted(box(4, 8, 16, 14, 2), "M8 12h8M8 17h3M15 17h.01", "12 15") + draw("M9 5a4 4 0 0 1 6 0") + draw("M7 2a7 7 0 0 1 10 0")),
+  "battery-storage": item("蓄電設備", "放電済み", "蓄電済み",
+    line("M2 21h20") + knockout("M4 4h16v14H4Z", `M12 11${BOLT}`, "12 11") + line("M8 4V2M16 4V2M6 18v3M18 18v3")),
+  "power-line": item("送電線", "停電", "送電中",
+    line("M12 2v20M5 6h14M7 11h10M8 22l4-7 4 7") + draw("M1 9c1-1 3-1 4-3") + draw("M19 6c1 2 3 2 4 3")),
+  "solar-light": item("ソーラー照明", "消灯", "点灯",
+    line("M6 2h12l2 4H4ZM12 6v3M12 16v6M8 22h8") + filled("M8 9h8l-1 7H9Z", "12 12") + draw("M4 12H2") + draw("M20 12h2")),
+  "water-wheel": item("水車", "停止", "回転中",
+    ring(12, 11, 8) + move({ r: 45, o: "12 11" }, line("M12 3v16M4 11h16")) + draw("M2 21c2-1 3-1 5 0s3 1 5 0 3-1 5 0 3 1 5 0")),
+  "water-saving": item("節水", "ふつう", "節水中",
+    inverted(DROP, "M12 11v6M9 15l3 3 3-3", "12 14")),
+  reforestation: item("植林", "植える前", "植えた",
+    filled("M12 2l6 9H6Z", "12 8") + line("M12 11v7M4 18h16M6 22h12") + draw("M17 14h5") + draw("M19.5 11.5v5")),
+  "eco-bag": item("エコバッグ", "使わない", "持参",
+    inverted("M4 9h16l-1 13H5Z", "M9 18v-1A4 4 0 0 1 15 13v1A4 4 0 0 1 9 18", "12 15") + line("M8 9V6a4 4 0 0 1 8 0v3")),
+  "refill-pack": item("詰め替え", "未使用", "詰め替え済み",
+    inverted("M5 9h12v13H5Z", "M9 14h4M9 18h4", "11 15") + line("M5 9l3-4h5l4 4M13 5l3-3 3 3-3 3")),
+};
+
+export const farmwork = {
+  "seed-bag": item("種袋", "まく前", "まいた",
+    inverted("M5 5h14v17H5Z", "M12 18v-5M12 14A3 3 0 0 1 9 11M12 14A3 3 0 0 0 15 11", "12 14") + line("M4 2h16v3H4Z")),
+  pitchfork: item("干し草用フォーク", "しまう", "作業中",
+    turn(45, "12 12", line("M12 10v13M7 1v6a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V1M12 1v9")) + draw("M3 6h4") + draw("M3 10h3")),
+  "fishing-rod": item("釣り竿", "準備中", "釣り中",
+    line("M2 21 20 3") + filledCircle(8, 18, 2) + draw("M20 3v11") + draw("M20 14a2 2 0 0 1-4 0")),
+  buoy: item("ブイ", "回収済み", "設置中",
+    filled("M8 9h8l3 8H5Z", "12 13") + line("M12 9V5M10 5h4V2h-4Z") + draw("M2 21c2-2 4-2 6 0s4 2 6 0 4-2 8 0")),
+  "rice-sack": item("米袋", "空", "満杯",
+    inverted("M5 7h14l1 14H4Z", "M12 11v7M9 14h6M9 11l1 1M15 11l-1 1M9 18l1-1M15 18l-1-1", "12 14") + line("M8 7 6 3h12l-2 4")),
+  "wheat-ear": item("麦の穂", "育成中", "実った",
+    line("M12 22V9") + filled("M12 9c-3-2-3-5 0-7 3 2 3 5 0 7Z", "12 5") + filled("M11 14c-4 0-5-2-5-5 3 0 5 2 5 5Z", "8 11") + filled("M13 14c4 0 5-2 5-5-3 0-5 2-5 5Z", "16 11") + line("M11 19c-4 0-5-2-5-5M13 19c4 0 5-2 5-5")),
+  "milk-can": item("牛乳缶", "空", "満杯",
+    line("M9 6V3h6v3M7 3h10M4 12v4M20 12v4") + filled("M9 6h6l3 4v12H6V10Z", "12 15")),
+  "chicken-coop": item("鶏小屋", "開放", "収容中",
+    line("M2 10 12 3l10 7M4 10v11h16V10M2 21h20") + filled("M9 21v-6a3 3 0 0 1 6 0v6Z", "12 17") + line("M7 13h.01M17 13h.01")),
+  "seedling-tray": item("苗のトレー", "種まき前", "発芽",
+    filled("M2 15h20l-2 6H4Z", "12 18") + draw("M6 15v-4M6 12c-2 0-3-1-3-3") + draw("M12 15v-6M12 11c2 0 3-1 3-3") + draw("M18 15v-4M18 12c2 0 3-1 3-3")),
+};
+
+export const emergencies = {
+  "lightning-strike": item("落雷", "警戒なし", "警戒中",
+    line("M2 21h20") + filled("M13 2 7 12h5l-2 7 8-10h-5l2-7Z", "12 10") + draw("M5 18l-2-2") + draw("M19 18l2-2")),
+  sandbag: item("土のう", "準備前", "設置済み",
+    filledRect(7, 5, 10, 6, 3) + rect(1, 13, 10, 6, 3) + rect(13, 13, 10, 6, 3) + draw("M2 22h20")),
+  "first-aid-bag": item("救護バッグ", "準備前", "準備済み",
+    knockout(box(3, 7, 18, 14, 2), "M10.5 10h3v2.5H16v3h-2.5V18h-3v-2.5H8v-3h2.5Z", "12 14") + line("M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2")),
+  "sos-signal": item("救難信号", "平常", "発信中",
+    inverted("M3 5h18v11h-6l-3 4-3-4H3Z", "M12 8v2M12 13h.01M7 8v5M17 8v5", "12 11") + draw("M12 2V1")),
+  "emergency-radio": item("手回しラジオ", "オフ", "受信中",
+    line("M7 7 17 2") + inverted(box(2, 7, 20, 14, 2), "M6 11h6M6 14h6M6 17h6M17 14h.01", "12 14")),
+  "slippery-floor": item("滑りやすい床", "乾いている", "注意",
+    filledCircle(15, 5, 2.5) + line("M14 9l-5 3 4 3-2 4M9 12 5 9M13 15l5 1") + draw("M3 22c2-1 3-1 5 0s3 1 5 0 3-1 5 0")),
+  "falling-rocks": item("落石注意", "安全", "危険",
+    line("M2 2v20h20L9 12V7L5 2Z") + move({ x: 2, y: 5 }, filled("M14 3l4 1 1 4-3 2-4-2Z", "15 6")) + draw("M13 2v.01")),
+  "electric-shock": item("感電注意", "通常", "危険",
+    inverted("M12 2 23 21H1Z", "M13 8l-3 5h4l-3 5", "12 15")),};

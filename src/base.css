@@ -1,0 +1,98 @@
+/* chokai (MIT License)
+   3つの軸を登録済みカスタムプロパティとして公開する */
+@property --ck-weight { syntax: "<number>"; inherits: true; initial-value: 2; } /* 線の太さ 1-3 */
+@property --ck-tone   { syntax: "<number>"; inherits: true; initial-value: 0; } /* 面の濃さ 0-1 */
+@property --ck-on     { syntax: "<number>"; inherits: true; initial-value: 0; } /* 状態 0-1 */
+
+.ck {
+  --ck-on: 0;
+  stroke-width: var(--ck-weight);
+  overflow: visible;
+  transition: --ck-on .32s cubic-bezier(.3, 0, .1, 1);
+}
+/* 直下の子だけに効かせる。aria-expanded な親の奥にある無関係なアイコンは動かさない */
+:is([aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], [aria-selected="true"], [aria-current="page"]) > .ck,
+input:checked + .ck,
+.ck[data-on] { --ck-on: 1; }
+
+@media (prefers-reduced-motion: reduce) { .ck { transition: none; } }
+
+/* ---- 共通部品 ----
+   stroke-* の calc() には必ず px を付ける。Firefox は単位なしの calc() を無視する */
+
+/* 面 */
+.ck-tone { fill-opacity: var(--ck-tone); }
+.ck-fill {
+  --o: 12px 12px;
+  transform-origin: var(--o);
+  transform: scale(var(--ck-on));
+  opacity: calc(var(--ck-on) * 20);
+}
+
+/* 線を描く / 消す */
+.ck-in {
+  stroke-dasharray: 1px 2px;
+  stroke-dashoffset: calc((1 - var(--ck-on)) * 1px);
+  opacity: calc(var(--ck-on) * 20);
+}
+.ck-out {
+  stroke-dasharray: 1px 2px;
+  stroke-dashoffset: calc(var(--ck-on) * 1px);
+  opacity: calc((1 - var(--ck-on)) * 20);
+}
+
+/* 縮みながら消える / 膨らみながら現れる */
+.ck-hide, .ck-show { transform-origin: 12px 12px; }
+.ck-hide { --p: clamp(0, var(--ck-on) * 1.6, 1);      transform: scale(calc(1 - var(--p) * .4)); opacity: calc(1 - var(--p)); }
+.ck-show { --p: clamp(0, var(--ck-on) * 1.6 - .6, 1); transform: scale(calc(.6 + var(--p) * .4)); opacity: var(--p); }
+
+/* 移動・回転・伸縮。オン時の値を --x --y --r --s --sx --sy、支点を --o で渡す。
+   --s は線の太さを保って全体を拡大縮小し、--sx --sy は1方向だけ伸縮する */
+.ck-move {
+  --x: 0; --y: 0; --r: 0; --s: 1; --sx: 1; --sy: 1; --o: 12px 12px;
+  --zoom: calc(1 + var(--ck-on) * (var(--s) - 1));
+  stroke-width: calc(var(--ck-weight) / var(--zoom) * 1px);
+  transform-origin: var(--o);
+  transform:
+    translate(calc(var(--ck-on) * var(--x) * 1px), calc(var(--ck-on) * var(--y) * 1px))
+    rotate(calc(var(--ck-on) * var(--r) * 1deg))
+    scale(var(--zoom))
+    scale(calc(1 + var(--ck-on) * (var(--sx) - 1)), calc(1 + var(--ck-on) * (var(--sy) - 1)));
+}
+
+/* 途中で一瞬ふくらむ */
+.ck-pop { transform-origin: 12px 12px; transform: scale(calc(1 + var(--ck-on) * (1 - var(--ck-on)) * .6)); }
+
+/* 斜線の周囲をくり抜く。mask と違い id が要らず、同じアイコンを何個置いても干渉しない */
+.ck-gap {
+  --k: calc(var(--ck-weight) * .354px + .95px);
+  --e: calc(3px + var(--ck-on) * 18px);
+  clip-path: polygon(evenodd,
+    -4px -4px, 28px -4px, 28px 28px, -4px 28px, -4px -4px,
+    calc(3px - var(--k)) calc(3px + var(--k)),
+    calc(var(--e) - var(--k)) calc(var(--e) + var(--k)),
+    calc(var(--e) + var(--k)) calc(var(--e) - var(--k)),
+    calc(3px + var(--k)) calc(3px - var(--k)),
+    calc(3px - var(--k)) calc(3px + var(--k))) view-box;
+}
+
+/* ---- 部品だけでは描けないもの ---- */
+
+.ck-lock .ck-shackle {
+  stroke-dasharray: calc((1 - var(--ck-on) * .2) * 1px) 2px;
+  transform-origin: 8px 10.5px;
+  transform: rotate(calc(var(--ck-on) * -12deg));
+}
+/* 前半で山を畳み、後半で棒を伸ばす */
+.ck-play .ck-tip {
+  --p: clamp(0, var(--ck-on) * 2, 1);
+  stroke-dasharray: calc((1 - var(--p)) * 1px) 2px;
+  stroke-dashoffset: calc(var(--p) * -.5px);
+  opacity: calc((1 - var(--p)) * 4);
+}
+.ck-play .ck-bar {
+  --p: clamp(0, var(--ck-on) * 2 - 1, 1);
+  stroke-dasharray: calc(var(--p) * 1px) 2px;
+  stroke-dashoffset: calc((1 - var(--p)) * -.5px);
+  opacity: calc(var(--p) * 4);
+}

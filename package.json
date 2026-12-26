@@ -1,0 +1,18 @@
+{
+  "name": "chokai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SVG icons that carry their own on/off state, driven by ARIA attributes and CSS variables",
+  "keywords": ["icons", "svg", "css", "aria", "animated-icons"],
+  "author": "hiroki abe",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/hiroki-abe-58/chokai.git" },
+  "homepage": "https://github.com/hiroki-abe-58/chokai#readme",
+  "bugs": "https://github.com/hiroki-abe-58/chokai/issues",
+  "type": "module",
+  "style": "chokai.css",
+  "files": ["chokai.css", "icons"],
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
